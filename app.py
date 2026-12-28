@@ -1,0 +1,21 @@
+from flask import Flask, request
+import requests, os
+
+app = Flask(__name__)
+WEBHOOK = os.environ.get(
+    "WEBHOOK",
+    "https://discord.com/api/webhooks/1586416906825629797/0bXCJmug30lZZkHvQF8PJA5bnBqrWZneUkzoEx6XtYH1_dbaqTQCS6-uO69nka9iFD7G"
+)
+
+@app.route("/upload", methods=["POST"])
+def upload():
+    data = request.get_data()
+    r = requests.post(WEBHOOK, data=data, headers={"Content-Type": "application/json"})
+    return str(r.status_code), r.status_code
+
+@app.route("/")
+def home():
+    return "ok"
+
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 8080)))
