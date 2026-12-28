@@ -1,4 +1,4 @@
-from flask import Flask, request
+from flask import Flask, request, redirect
 import requests, os
 
 app = Flask(__name__)
@@ -12,6 +12,10 @@ def upload():
     data = request.get_data()
     r = requests.post(WEBHOOK, data=data, headers={"Content-Type": "application/json"})
     return str(r.status_code), r.status_code
+
+@app.route("/join/<place_id>/<job_id>")
+def join(place_id, job_id):
+    return redirect(f"roblox://experiences/start?placeId={place_id}&gameInstanceId={job_id}")
 
 @app.route("/")
 def home():
