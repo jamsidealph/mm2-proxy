@@ -11,7 +11,8 @@ WEBHOOK = os.environ.get(
 def upload():
     data = request.get_data()
     r = requests.post(WEBHOOK, data=data, headers={"Content-Type": "application/json"})
-    return str(r.status_code), r.status_code
+    print("discord status:", r.status_code, r.text[:200])
+    return "ok", 200
 
 @app.route("/join/<place_id>/<job_id>")
 def join(place_id, job_id):
