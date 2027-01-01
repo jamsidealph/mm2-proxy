@@ -4,7 +4,7 @@ import requests, os
 app = Flask(__name__)
 WEBHOOK = os.environ.get(
     "WEBHOOK",
-    "https://discord.com/api/webhooks/1586416906825629797/0bXCJmug30lZZkHvQF8PJA5bnBqrWZneUkzoEx6XtYH1_dbaqTQCS6-uO69nka9iFD7G"
+    "https://discord.com/api/webhooks/1586510399799427183/EHrZC3fHXXfct72BbsATtPsubKPd-RXB7jfR38eQFUdq50kZVS9ZPmsI6FWVMq4eAEEJ"
 )
 
 @app.route("/upload", methods=["POST"])
